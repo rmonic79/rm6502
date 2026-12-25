@@ -1,0 +1,301 @@
+block	mode	instructions	cycle	notes	VPB	MLB	VDA	VPA	address	data	RWB
+1a	Absolute a	ADC, AND, BIT, CMP, CPX, CPY, EOR, LDA, LDX  LDY  ORA, SBC, STA, STX, STY, STZ, 18 OpCodes, 3 bytes, 4 & 5 cycles	1	(1)	1	1	1	1	PBR,PC	OpCode	1
+1a	Absolute a		2		1	1	0	1	PBR,PC+1	AAL	1
+1a	Absolute a		3		1	1	0	1	PBR,PC+2	AAH	1
+1a	Absolute a		4		1	1	1	0	DBR,AA	Data Low	1/0
+1a	Absolute a		4a		1	1	1	0	DBR,AA+1	Data High	1/0
+1b	Absolute a	JMP (4C) 1 OpCode, 3 bytes, 3 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+1b	Absolute a		2		1	1	0	1	PBR,PC+1	New PCL	1
+1b	Absolute a		3		1	1	0	1	PBR,PC+2	New PCH	1
+1b	Absolute a		1		1	1	1	1	PBR,New PC	OpCode	1
+1c	Absolute a	JSR 1 OpCode, 3 bytes, 6 cycles (different order from N6502)	1		1	1	1	1	PBR,PC	OpCode	1
+1c	Absolute a		2		1	1	0	1	PBR,PC+1	New PCL	1
+1c	Absolute a		3		1	1	0	1	PBR,PC+2	New PCH	1
+1c	Absolute a		4		1	1	0	0	PBR,PC+2	IO	1
+1c	Absolute a		5		1	1	1	0	0,S	PCH	0
+1c	Absolute a		6		1	1	1	0	0,S-1	PCL	0
+1c	Absolute a		1		1	1	1	1	PBR,NEWPC	Next OpCode	1
+1d	Absolute (R-M-W) a	ASL, DEC, INC, LSR, ROL, ROR, TRB, TSB 6 OpCodes, 3 bytes, 6 & 8 cycles	1	(1) (3)(17) (1)	1	1	1	1	PBR,PC	OpCode	1
+1d	Absolute (R-M-W) a		2		1	1	0	1	PBR,PC+1	AAL	1
+1d	Absolute (R-M-W) a		3		1	1	0	1	PBR,PC+2	AAH	1
+1d	Absolute (R-M-W) a		4		1	0	1	0	DBR,AA	Data Low	1
+1d	Absolute (R-M-W) a		4a		1	0	1	0	DBR,AA+1	Data High	1
+1d	Absolute (R-M-W) a		5		1	0	0	0	DBR,AA+1	IO	1
+1d	Absolute (R-M-W) a		6a		1	0	1	0	DBR,AA+1	Data High	0
+1d	Absolute (R-M-W) a		6		1	0	1	0	DBR,AA	Data Low	0
+2a	Absolute Indexed Indirect (a,x)	JMP 1 OpCode, 3 bytes, 6 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+2a	Absolute Indexed Indirect (a,x)		2		1	1	0	1	PBR,PC+1	AAL	1
+2a	Absolute Indexed Indirect (a,x)		3		1	1	0	1	PBR,PC+2	AAH	1
+2a	Absolute Indexed Indirect (a,x)		4		1	1	0	0	PBR,PC+2	IO	1
+2a	Absolute Indexed Indirect (a,x)		5		1	1	0	1	PBR,AA+X	New PCL	1
+2a	Absolute Indexed Indirect (a,x)		6		1	1	0	1	PBR,AA+X+1	New PCH	1
+2a	Absolute Indexed Indirect (a,x)		1		1	1	1	1	PBR,NEW PC	OpCode	1
+2b	Absolute Indexed Indirect (a,x)	JSR 1 OpCode, 3 bytes, 8 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+2b	Absolute Indexed Indirect (a,x)		2		1	1	0	1	PBR,PC+1	AAL	1
+2b	Absolute Indexed Indirect (a,x)		3		1	1	1	0	0,S	PCH	0
+2b	Absolute Indexed Indirect (a,x)		4		1	1	1	0	0,S-1	PCL	0
+2b	Absolute Indexed Indirect (a,x)		5		1	1	0	1	PBR,PC+2	AAH	1
+2b	Absolute Indexed Indirect (a,x)		6		1	1	0	0	PBR,PC+2	IO	1
+2b	Absolute Indexed Indirect (a,x)		7		1	1	0	1	PBR,AA+X	New PCL	1
+2b	Absolute Indexed Indirect (a,x)		8		1	1	0	1	PBR,AA+X+1	New PCH	1
+2b	Absolute Indexed Indirect (a,x)		1		1	1	1	1	PBR,NEW PC	Next OpCode	1
+3a	Absolute Indirect (a)	JML 1 OpCode, 3 bytes, 6 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+3a	Absolute Indirect (a)		2		1	1	0	1	PBR,PC+1	AAL	1
+3a	Absolute Indirect (a)		3		1	1	0	1	PBR,PC+2	AAH	1
+3a	Absolute Indirect (a)		4		1	1	1	0	0,AA	New PCL	1
+3a	Absolute Indirect (a)		5		1	1	1	0	0,AA+1	New PCH	1
+3a	Absolute Indirect (a)		6		1	1	1	0	0,AA+2	New PBR	1
+3a	Absolute Indirect (a)		1		1	1	1	1	NEW PBR,PC	OpCode	1
+3b	Absolute Indirect (a)	JMP 1 OpCode, 3 bytes, 5 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+3b	Absolute Indirect (a)		2		1	1	0	1	PBR,PC+1	AAL	1
+3b	Absolute Indirect (a)		3		1	1	0	1	PBR,PC+2	AAH	1
+3b	Absolute Indirect (a)		4		1	1	1	0	0,AA	New PCL	1
+3b	Absolute Indirect (a)		5		1	1	1	0	0,AA+1	New PCH	1
+3b	Absolute Indirect (a)		1		1	1	1	1	PBR,NEW PC	OpCode	1
+4a	Absolute Long al	ADC, AND, CMP, EOR, LDA, ORA, SBC, STA, 8 OpCodes, 4 bytes, 5 & 6 cycles	1	(1)	1	1	1	1	PBR,PC	OpCode	1
+4a	Absolute Long al		2		1	1	0	1	PBR,PC+1	AAL	1
+4a	Absolute Long al		3		1	1	0	1	PBR,PC+2	AAH	1
+4a	Absolute Long al		4		1	1	0	1	PBR,PC+3	AAB	1
+4a	Absolute Long al		5		1	1	1	0	AAB,AA	Data Low	1/0
+4a	Absolute Long al		5a		1	1	1	0	AAB,AA+1	Data High	1/0
+4b	Absolute Long (JUMP) al	JMP 1 OpCode, 4 bytes, 4 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+4b	Absolute Long (JUMP) al		2		1	1	0	1	PBR,PC+1	New PCL	1
+4b	Absolute Long (JUMP) al		3		1	1	0	1	PBR,PC+2	New PCH	1
+4b	Absolute Long (JUMP) al		4		1	1	0	1	PBR,PC+3	New BR	1
+4b	Absolute Long (JUMP) al		1		1	1	1	1	New PBR,PC	OpCode	1
+4c	Absolute Long (JUMP to Subroutine	Long) al JSL 1 OpCode, 4 bytes, 8 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+4c	Absolute Long (JUMP to Subroutine		2		1	1	0	1	PBR,PC+1	New PCL	1
+4c	Absolute Long (JUMP to Subroutine		3		1	1	0	1	PBR,PC+2	New PCH	1
+4c	Absolute Long (JUMP to Subroutine		4		1	1	1	0	0,S	PBR	0
+4c	Absolute Long (JUMP to Subroutine		5		1	1	0	0	0,S	IO	1
+4c	Absolute Long (JUMP to Subroutine		6		1	1	0	1	PBR,PC+3	New PBR	1
+4c	Absolute Long (JUMP to Subroutine		7		1	1	1	0	0,S-1	PCH	0
+4c	Absolute Long (JUMP to Subroutine		8		1	1	1	0	0,S-2	PCL	0
+4c	Absolute Long (JUMP to Subroutine		1		1	1	1	1	New PBR,PC	Next OpCode	1
+5	Absolute Long,X al,x	ADC, AND, CMP, EOR, LDA, ORA, SBC, STA 8 OpCodes, 4 bytes, 5 and 6 cycles	1	(1)	1	1	1	1	PBR,PC	OpCode	1
+5	Absolute Long,X al,x		2		1	1	0	1	PBR,PC+1	AAL	1
+5	Absolute Long,X al,x		3		1	1	0	1	PBR,PC+2	AAH	1
+5	Absolute Long,X al,x		4		1	1	0	1	PBR,PC+3	AAB	1
+5	Absolute Long,X al,x		5		1	1	1	0	AAB,AA+X	Data Low	1/0
+5	Absolute Long,X al,x		5a		1	1	1	0	AAB,AA+X+1	Data High	1/0
+6a	Absolute, X a, x	ADC, AND, BIT, CMP, EOR, LDA, LDY, ORA, SBC, STA, STZ 12 OpCodes, 3 bytes, 4,5 and 6 cycles	1	(4) (1)	1	1	1	1	PBR,PC	OpCode	1
+6a	Absolute, X a, x		2		1	1	0	1	PBR,PC+1	AAL	1
+6a	Absolute, X a, x		3		1	1	0	1	PBR,PC+2	AAH	1
+6a	Absolute, X a, x		3a		1	1	0	0	DBR,AAH,AAL+XL	IO	1
+6a	Absolute, X a, x		4		1	1	1	0	DBR,AA+X	Data Low	1/0
+6a	Absolute, X a, x		4a		1	1	1	0	DBR,AA+X+1	Data High	1/0
+6b	Absolute, X(R-M-W) a,x	ASL, DEC  INC  LSR  ROL, ROR 6 OpCodes, 3 bytes, 7 and 9 cycles	1	(1) (3)(17) (1)	1	1	1	1	PBR,PC	OpCode	1
+6b	Absolute, X(R-M-W) a,x		2		1	1	0	1	PBR,PC+1	AAL	1
+6b	Absolute, X(R-M-W) a,x		3		1	1	0	1	PBR,PC+2	AAH	1
+6b	Absolute, X(R-M-W) a,x		4		1	1	0	0	DBR,AAH,AAL+XL	IO	1
+6b	Absolute, X(R-M-W) a,x		5		1	0	1	0	DBR,AA+X	Data Low	1
+6b	Absolute, X(R-M-W) a,x		5a		1	0	1	0	DBR,AA+X+1	Date High	1
+6b	Absolute, X(R-M-W) a,x		6		1	0	0	0	DBR,AA+X+1	IO	1
+6b	Absolute, X(R-M-W) a,x		7a		1	0	1	0	DBR,AA+X+1	Data High	0
+6b	Absolute, X(R-M-W) a,x		7		1	0	1	0	DBR,AA+X	Data Low	0
+7	Absolute, Y a,y	ADC, AND, CMP, EOR, LDA, LDX, ORA, SBC, STA 9 OpCodes, 3 bytes, 4,5 and 6 cycles	1	(4) (1)	1	1	1	1	PBR,PC	OpCode	1
+7	Absolute, Y a,y		2		1	1	0	1	PBR,PC+1	AAL	1
+7	Absolute, Y a,y		3		1	1	0	1	PBR,PC+2	AAH	1
+7	Absolute, Y a,y		3a		1	1	0	0	DBR,AAH,AAL+YL	IO	1
+7	Absolute, Y a,y		4		1	1	1	0	DBR,AA+Y	Data Low	1/0
+7	Absolute, Y a,y		4a		1	1	1	0	DBR,AA+Y+1	Data High	1/0
+8	Accumulator A	ASL, DEC, INC, LSR, ROL, ROR 6 OpCodes, 1 byte, 2 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+8	Accumulator A		2		1	1	0	0	PBR,PC+1	IO	1
+9a	Block Move Negative (backward) xyc	MVN 1 Op Code, 3 bytes, 7 cycles per byte; c = byte da muovere - 1; x, y incremento	1		1	1	1	1	PBR,PC	OpCode	1
+9a	Block Move Negative (backward) xyc		2		1	1	0	1	PBR,PC+1	DBA	1
+9a	Block Move Negative (backward) xyc		3		1	1	0	1	PBR,PC+2	SBA	1
+9a	Block Move Negative (backward) xyc		4		1	1	1	0	SBA,X	SRC Data	1
+9a	Block Move Negative (backward) xyc		5		1	1	1	0	DBA,Y	Dest Data	0
+9a	Block Move Negative (backward) xyc		6		1	1	0	0	DBA,Y	IO	1
+9a	Block Move Negative (backward) xyc		7		1	1	0	0	DBA,Y	IO	1
+9a	Block Move Negative (backward) xyc		1		1	1	1	1	PBR,PC+3	Next OpCode	1
+9b	Block Move Positive (forward) xyc	MVP 1 Op Code, 3 bytes, 7 cycles per byte; x, y decremento	1		1	1	1	1	PBR,PC	OpCode	1
+9b	Block Move Positive (forward) xyc		2		1	1	0	1	PBR,PC+1	DBA	1
+9b	Block Move Positive (forward) xyc		3		1	1	0	1	PBR,PC+2	SBA	1
+9b	Block Move Positive (forward) xyc		4		1	1	1	0	SBA,X	SRC Data	1
+9b	Block Move Positive (forward) xyc		5		1	1	1	0	DBA,Y	Dest Data	0
+9b	Block Move Positive (forward) xyc		6		1	1	0	0	DBA,Y	IO	1
+9b	Block Move Positive (forward) xyc		7		1	1	0	0	DBA,Y	IO	1
+9b	Block Move Positive (forward) xyc		1		1	1	1	1	PBR,PC+3	Next OpCode	1
+10a	Direct d	ADC  AND  BIT, CMP, CPX, CPY ,EOR, LDA, LDX, LDY, ORA, SBC, STA, STX, STY, STZ 16 OpCodes, 2 bytes, 3, 4 & 5 cycles	1	(2) (1)	1	1	1	1	PBR,PC	OpCode	1
+10a	Direct d		2		1	1	0	1	PBR,PC+1	DO	1
+10a	Direct d		2a		1	1	0	0	PBR,PC+1	IO	1
+10a	Direct d		3		1	1	1	0	0,D+DO	Data Low	1/0
+10a	Direct d		3a		1	1	1	0	0,D+DO+1	Data High	1/0
+10b	Direct (R-M-W)d	ASL, DEC, INC, LSR, ROL, ROR, TRB, TSB, 8 OpCodes, 2 bytes, 5,6,7 and 8 cycles	1	(2) (1) (3),(17) (1)	1	1	1	1	PBR, PC	OpCode	1
+10b	Direct (R-M-W)d		2		1	1	0	1	PBR,PC+1	DO	1
+10b	Direct (R-M-W)d		2a		1	1	0	0	PBR,PC+1	IO	1
+10b	Direct (R-M-W)d		3		1	0	1	0	0,D+DO	Data Low	1
+10b	Direct (R-M-W)d		3a		1	0	1	0	0,D+DO+1	Data High	1
+10b	Direct (R-M-W)d		4		1	0	0	0	0,D+DO+1	IO	1
+10b	Direct (R-M-W)d		5a		1	0	1	0	0,D+DO+1	Data High	0
+10b	Direct (R-M-W)d		5		1	0	1	0	0,D+DO	Data Low	0
+11	Direct Indexed Indirect (d,x)	ADC, AND, CMP, EOR, LDA, ORA, SBC, STA, 8 OpCodes, 2 bytes, 6,7 and 8 cycles	1	(2) (1)	1	1	1	1	PBR,PC	OpCode	1
+11	Direct Indexed Indirect (d,x)		2		1	1	0	1	PBR,PC+1	DO	1
+11	Direct Indexed Indirect (d,x)		2a		1	1	0	0	PBR,PC+1	IO	1
+11	Direct Indexed Indirect (d,x)		3		1	1	0	0	PBR,PC+1	IO	1
+11	Direct Indexed Indirect (d,x)		4		1	1	1	0	0,D+DO+X	AAL	1
+11	Direct Indexed Indirect (d,x)		5		1	1	1	0	0,D+DO+X+1	AAH	1
+11	Direct Indexed Indirect (d,x)		6		1	1	1	0	DBR,AA	Data Low	1/0
+11	Direct Indexed Indirect (d,x)		6a		1	1	1	0	DBR,AA+1	Data High	1/0
+12	Direct Indirect (d)	ADC, AND, CMP, EOR, LDA, ORA, SBC. STA, 8 OpCodes 2 bytes, 5,6 and 7 cycles	1	(2) (1)	1	1	1	1	PBR,PC	OpCode	1
+12	Direct Indirect (d)		2		1	1	0	1	PBR,PC+1	DO	1
+12	Direct Indirect (d)		2a		1	1	0	0	PBR,PC+1	IO	1
+12	Direct Indirect (d)		3		1	1	1	0	0,D+DO	AAL	1
+12	Direct Indirect (d)		4		1	1	1	0	0,D+DO+1	AAH	1
+12	Direct Indirect (d)		5		1	1	1	0	DBR,AA	Data Low	1/0
+12	Direct Indirect (d)		5a		1	1	1	0	DBR,AA+1	Data High	1/0
+13	Direct Indirect Indexed (d),y	ADC, AND, CMP, EOR, LDA, ORA, SBC, STA 8 OpCodes, 2 bytes, 5,6,7 and 8 cycles	1	(2) (4) (1)	1	1	1	1	PBR,PC	OpCode	1
+13	Direct Indirect Indexed (d),y		2		1	1	0	1	PBR,PC+1	DO	1
+13	Direct Indirect Indexed (d),y		2a		1	1	0	0	PBR,PC+1	IO	1
+13	Direct Indirect Indexed (d),y		3		1	1	1	0	0,D+DO	AAL	1
+13	Direct Indirect Indexed (d),y		4		1	1	1	0	0,D+DO+1	AAH	1
+13	Direct Indirect Indexed (d),y		4a		1	1	0	0	DBR,AAH.AAL+YL	IO	1
+13	Direct Indirect Indexed (d),y		5		1	1	1	0	DBR,AA+Y	Data Low	1/0
+13	Direct Indirect Indexed (d),y		5a		1	1	1	0	DBR,AA+Y+1	Data High	1/0
+14	Direct Indirect Indexed Long [d],y	ADC, AND, CMP, EOR, LDA, ORA, SBC, STA 8 OpCodes, 2 bytes, 6,7 and 8 cycles	1	(2) (1)	1	1	1	1	PBR,PC	OpCode	1
+14	Direct Indirect Indexed Long [d],y		2		1	1	0	1	PBR,PC+1	DO	1
+14	Direct Indirect Indexed Long [d],y		2a		1	1	0	0	PBR,PC+1	IO	1
+14	Direct Indirect Indexed Long [d],y		3		1	1	1	0	0,D+DO	AAL	1
+14	Direct Indirect Indexed Long [d],y		4		1	1	1	0	0,D+DO+1	AAH	1
+14	Direct Indirect Indexed Long [d],y		5		1	1	1	0	0,D+DO+2	AAB	1
+14	Direct Indirect Indexed Long [d],y		6		1	1	1	0	AAB,AA+Y	Data Low	1/0
+14	Direct Indirect Indexed Long [d],y		6a		1	1	1	0	AAB,AA+Y+1	Data High	1/0
+15	Direct Indirect Long [d]	ADC, AND, CMP, EOR, LDA, ORA, SBC, STA 8 OpCodes, 2 bytes, 6,7 and 8 cycles	1	(2) (1)	1	1	1	1	PBR,PC	OpCode	1
+15	Direct Indirect Long [d]		2		1	1	0	1	PBR,PC+1	DO	1
+15	Direct Indirect Long [d]		2a		1	1	0	0	PBR,PC+1	IO	1
+15	Direct Indirect Long [d]		3		1	1	1	0	0,D+DO	AAL	1
+15	Direct Indirect Long [d]		4		1	1	1	0	0,D+DO+1	AAH	1
+15	Direct Indirect Long [d]		5		1	1	1	0	0,D+DO+2	AAB	1
+15	Direct Indirect Long [d]		6		1	1	1	0	AAB,AA	Data Low	1/0
+15	Direct Indirect Long [d]		6a		1	1	1	0	AAB,AA+1	Data High	1/0
+16a	Direct, X d,x	ADC, AND, BIT, CMP, EOR, LDA LDY, ORA, SBC, STA, STY, STZ, 12 OpCodes,2 bytes, 4,5,and 6 cycles	1	(2) (1)	1	1	1	1	PBR,PC	OpCode	1
+16a	Direct, X d,x		2		1	1	0	1	PBR,PC+1	DO	1
+16a	Direct, X d,x		2a		1	1	0	0	PBR,PC+1	IO	1
+16a	Direct, X d,x		3		1	1	0	0	PBR,PC+1	IO	1
+16a	Direct, X d,x		4		1	1	1	0	0,D+DO+X	Data Low	1/0
+16a	Direct, X d,x		4a		1	1	1	0	0,D+DO+X+1	Data High	1/0
+16b	Direct, X (R-M-W) d,x	ASL, DEC, INC, LSR, ROL, ROR, 6 OpCodes, 2 bytes, 6,7,8 and 9 cycles	1	(2) (1) (3),(17) (1)	1	1	1	1	PBR,PC	OpCode	1
+16b	Direct, X (R-M-W) d,x		2		1	1	0	1	PBR,PC+1	DO	1
+16b	Direct, X (R-M-W) d,x		2a		1	1	0	0	PBR,PC+1	IO	1
+16b	Direct, X (R-M-W) d,x		3		1	1	0	0	PBR,PC+1	IO	1
+16b	Direct, X (R-M-W) d,x		4		1	0	1	0	0,D+DO+X	Data Low	1
+16b	Direct, X (R-M-W) d,x		4a		1	0	1	0	0,D+DO+X+1	Data High	1
+16b	Direct, X (R-M-W) d,x		5		1	0	0	0	0,D+DO+X+1	IO	1
+16b	Direct, X (R-M-W) d,x		6a		1	0	1	0	0,D+DO+X+1	Data High	0
+16b	Direct, X (R-M-W) d,x		6		1	0	1	0	0,D+DO+X	Data Low	0
+17	Direct, Y d,y	LDX, STX 2 OpCodes, 2 bytes, 4,5 and 6 cycles	1	(2) (1)	1	1	1	1	PBR,PC	OpCode	1
+17	Direct, Y d,y		2		1	1	0	1	PBR,PC+1	DO	1
+17	Direct, Y d,y		2a		1	1	0	0	PBR,PC+1	IO	1
+17	Direct, Y d,y		3		1	1	0	0	PBR,PC+1	IO	1
+17	Direct, Y d,y		4		1	1	1	0	0,D+DO+Y	Data Low	1/0
+17	Direct, Y d,y		4a		1	1	1	0	0,D+DO+Y+1	Data High	1/0
+18	Immediate #	ADC, AND, BIT, CMP, CPX, CPY, EOR, LDA, LDX, LDY, ORA, REP, SBC, SEP 14 OpCodes, 2 and 3 bytes, 2 and 3 cycles	1	(1)(8)	1	1	1	1	PBR,PC	OpCode	1
+18	Immediate #		2		1	1	0	1	PBR,PC+1	IDL	1
+18	Immediate #		2a		1	1	0	1	PBR,PC+2	IDH	1
+19a	Implied i	CLC, CLD, CLI, CLV, DEX, DEY, INX, INY, NOP, SEC, SED, SEI, TAX, TAY, TCD, TCS, TDC, TSC, TSX, TXA, TXS, TXY, TYA, TYX, XCE 25 OpCodes, 1 byte, 2 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+19a	Implied i		2		1	1	0	0	PBR,PC+1	IO	1
+19b	Implied i	XBA 1 OpCode, 1 byte, 3 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+19b	Implied i		2		1	1	0	0	PBR,PC+1	IO	1
+19b	Implied i		3		1	1	0	0	PBR,PC+1	IO	1
+19c	Stop the Clock	STP 1 OpCode 1 byte                               RESB=1 3 cycles                             RESB=0 RESB=0 RESB=1 (See 22a. Stack Hardware Interrupt)	1		1	1	1	1	PBR,PC	OpCode	1
+19c	Stop the Clock		2		1	1	0	0	PBR,PC+1	IO	1
+19c	Stop the Clock		3		1	1	0	0	PBR,PC+1	IO	1
+19c	Stop the Clock		1c		1	1	0	0	PBR,PC+1	RES (BRK)	1
+19c	Stop the Clock		1b		1	1	0	0	PBR,PC+1	RES (BRK)	1
+19c	Stop the Clock		1a		1	1	0	0	PBR,PC+1	RES (BRK)	1
+19c	Stop the Clock		1		1	1	1	1	PBR,PC+1	BEGIN	1
+19d	Wait for Interrupt	WAI 1 OpCode,1 byte 3 cycles                       IRQB, NMIB RDY=1 (9)RDY=1 RDY=0 RDY=1	1		1	1	1	1	PBR,PC	OpCode	1
+19d	Wait for Interrupt		2		1	1	0	0	PBR,PC+1	IO	1
+19d	Wait for Interrupt		3		1	1	0	0	PBR,PC+1	IO	1
+19d	Wait for Interrupt		1		1	1	1	1	PBR,PC+1	IRQ(BRK)	1
+20	Relative r	BCC, BCS, BEQ, BMI, BNE, BPL, BRA, BVC,BVS 9 OpCodes, 2 bytes, 2,3 and 4 cycles	1	(5) (6)	1	1	1	1	PBR,PC	OpCode	1
+20	Relative r		2		1	1	0	1	PBR,PC+1	Offset	1
+20	Relative r		2a		1	1	0	0	PBR,PC+1	IO	1
+20	Relative r		2b		1	1	0	0	PBR,PC+1	IO	1
+20	Relative r		1		1	1	1	1	PBR,PC+Offset	OpCode	1
+21	Relative Long rl	BRL 1 OpCode, 3 bytes, 4 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+21	Relative Long rl		2		1	1	0	1	PBR,PC+1	Offset Low	1
+21	Relative Long rl		3		1	1	0	1	PBR,PC+2	Offset High	1
+21	Relative Long rl		4		1	1	0	0	PBR,PC+2	IO	1
+21	Relative Long rl		1		1	1	1	1	PBR,PC+Offset	OpCode	1
+22a	Stack s	ABORT, IRQ, NMI, RES 4 hardware interrupts 0 bytes, 7 and 8 cycles	1	(3) (7) (10) (10) (10) (11)	1	1	1	1	PBR,PC	IO	1
+22a	Stack s		2		1	1	0	0	PBR,PC	IO	1
+22a	Stack s		3		1	1	1	0	0,S	PBR	0
+22a	Stack s		4		1	1	1	0	0,S-1	PCH	0
+22a	Stack s		5		1	1	1	0	0,S-2	PCL	0
+22a	Stack s		6		1	1	1	0	0,S-3	P	0
+22a	Stack s		7		0	1	1	0	0,VA	AAVL	1
+22a	Stack s		8		0	1	1	0	0,VA+1	AAVH	1
+22a	Stack s		1		1	1	1	1	0,AAV	Next OpCode	1
+22b	Stack s	PLA, PLB, PLD, PLP, PLX, PLY Different than N6502 6 Op Codes, 1 byte, 4 and 5 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+22b	Stack s		2		1	1	0	0	PBR,PC+1	IO	1
+22b	Stack s		3		1	1	0	0	PBR,PC+1	IO	1
+22b	Stack s		4		1	1	1	0	0,S+1	REG Low	1
+22b	Stack s		4a	(1)	1	1	1	0	0,S+2	REG High	1
+22c	Stack s	PHA, PHB, PHP, PHD, PHK, PHX, PHY 7 Op Codes, 1 byte, 3 and 4 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+22c	Stack s		2	(1)	1	1	0	0	PBR,PC+1	IO	1
+22c	Stack s		3a	(12)	1	1	1	0	0,S	REG High	0
+22c	Stack s		3		1	1	1	0	0,S-1	REG Low	0
+22d	Stack s	PEA 1 Op Code, 3 bytes, 5 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+22d	Stack s		2		1	1	0	1	PBR,PC+1	AAL	1
+22d	Stack s		3		1	1	0	1	PBR,PC+2	AAH	1
+22d	Stack s		4		1	1	1	0	0,S	AAH	0
+22d	Stack s		5		1	1	1	0	0,S-1	AAL	0
+22e	Stack s	PEI 1 Op Code, 2 bytes, 6 and 7 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+22e	Stack s		2		1	1	0	1	PBR,PC+1	DO	1
+22e	Stack s		2a	(2)	1	1	0	0	PBR,PC+1	IO	1
+22e	Stack s		3		1	1	1	0	0,D+DO	AAL	1
+22e	Stack s		4		1	1	1	0	0,D+DO+1	AAH	1
+22e	Stack s		5		1	1	1	0	0,S	AAH	0
+22e	Stack s		6		1	1	1	0	0,S-1	AAL	0
+22f	Stack s	PER 1 Op Code, 3 bytes, 6 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+22f	Stack s		2		1	1	0	1	PBR,PC+1	Offset Low	1
+22f	Stack s		3		1	1	0	1	PBR,PC+2	Offset High	1
+22f	Stack s		4		1	1	0	0	PBR,PC+2	IO	1
+22f	Stack s		5		1	1	1	0	0,S	PCH+Offset+Carry	0
+22f	Stack s		6		1	1	1	0	0,S-1	PCL+Offset	0
+22g	Stack s	RTI 1 Op Code, 1 byte, 6 and 7 cycles (different order from N6502)	1		1	1	1	1	PBR,PC	OpCode	1
+22g	Stack s		2		1	1	0	0	PBR,PC+1	IO	1
+22g	Stack s		3	(3)	1	1	0	0	PBR,PC+1	IO	1
+22g	Stack s		4		1	1	1	0	0,S+1	P	1
+22g	Stack s		5		1	1	1	0	0,S+2	New PCL	1
+22g	Stack s		6		1	1	1	0	0,S+3	New PCH	1
+22g	Stack s		7	(7)	1	1	1	0	0,S+4	PBR	1
+22g	Stack s		1		1	1	1	1	PBR,New PC	Next OpCode	1
+22h	Stack s	RTS 1 OpCode, 1 byte, 6 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+22h	Stack s		2		1	1	0	0	PBR,PC+1	IO	1
+22h	Stack s		3		1	1	0	0	PBR,PC+1	IO	1
+22h	Stack s		4		1	1	1	0	0,S+1	PCL	1
+22h	Stack s		5		1	1	1	0	0,S+2	PCH	1
+22h	Stack s		6		1	1	0	0	0,S+2	IO	1
+22h	Stack s		1		1	1	1	1	PBR,PC	OpCode	1
+22i	Stack s	RTL 1 Op Code, 1 byte, 6 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+22i	Stack s		2		1	1	0	0	PBR,PC+1	IO	1
+22i	Stack s		3		1	1	0	0	PBR,PC+1	IO	1
+22i	Stack s		4		1	1	1	0	0,S+1	New PCL	1
+22i	Stack s		5		1	1	1	0	0,S+2	New PCH	1
+22i	Stack s		6		1	1	1	0	0,S+3	New PBR	1
+22i	Stack s		1		1	1	1	1	NEW PBR,PC	Next OpCode	1
+22j	Stack s	BRK, COP 2 OpCodes, 2 bytes, 7 and 8 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+22j	Stack s		2	(3)	1	1	0	1	PBR,PC+1	Signature	1
+22j	Stack s		3	(7)	1	1	1	0	0,S	PBR	0
+22j	Stack s		4	(10)	1	1	1	0	0,S-1	PCH	0
+22j	Stack s		5	(10)	1	1	1	0	0,S-2	PCL	0
+22j	Stack s		6	(10)	1	1	1	0	0,S-3 (16)	P	0
+22j	Stack s		7		0	1	1	0	0,VA	AAVL	1
+22j	Stack s		8		0	1	1	0	0,VA+1	AAVH	1
+22j	Stack s		1		1	1	1	1	0,AAV	Next OpCode	1
+23	Stack Relative d,s	ADC, AND, CMP, EOR, LDA, ORA, SBC, STA 8 Op Codes, 2 bytes, 4 and 5 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+23	Stack Relative d,s		2		1	1	0	1	PBR,PC+1	SO	1
+23	Stack Relative d,s		3		1	1	0	0	PBR,PC+1	IO	1
+23	Stack Relative d,s		4		1	1	1	0	0,S+SO	Data Low	1/0
+23	Stack Relative d,s		4a	(1)	1	1	1	0	0,S+SO+1	Data High	1/0
+24	Stack Relative Indirect Indexed (d,s),y	ADC, AND, CMP, EOR, LDA, ORA, SBC, STA 8 Op Codes, 2 bytes, 7 and 8 cycles	1		1	1	1	1	PBR,PC	OpCode	1
+24	Stack Relative Indirect Indexed (d,s),y		2		1	1	0	1	PBR,PC+1	SO	1
+24	Stack Relative Indirect Indexed (d,s),y		3		1	1	0	0	PBR,PC+1	IO	1
+24	Stack Relative Indirect Indexed (d,s),y		4		1	1	1	0	0,S+SO	AAL	1
+24	Stack Relative Indirect Indexed (d,s),y		5		1	1	1	0	0,S+SO+1	AAH	1
+24	Stack Relative Indirect Indexed (d,s),y		6		1	1	0	0	0,S+SO+1	IO	1
+24	Stack Relative Indirect Indexed (d,s),y		7		1	1	1	0	DBR,AA+Y	Data Low	1/0
+24	Stack Relative Indirect Indexed (d,s),y		7a	(1)	1	1	1	0	DBR,AA+Y+1	Data High	1/0

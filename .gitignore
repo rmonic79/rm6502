@@ -1,0 +1,22 @@
+# ============================================================
+# NEVER commit: third-party material and build artifacts.
+# ============================================================
+
+# --- THIRD-PARTY material: used locally, NOT part of the release ---
+#     (the SingleStepTests vectors downloaded by sim/get_sst.sh)
+reference/*
+
+# --- Verilator / C++ / Python ---
+sim/obj/
+sim/log/
+**/*.exe
+**/*.o
+*.vcd
+__pycache__/
+
+# --- Quartus ---
+db/
+incremental_db/
+output_files/
+*.qws
+c5_pin_model_dump.txt
